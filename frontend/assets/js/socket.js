@@ -5,11 +5,24 @@
 const socket = io();
 
 // ============================================================
+// HELPER: panggil fungsi UI dengan aman
+// ============================================================
+function safeCall(fnName, ...args) {
+    if (typeof window[fnName] === 'function') {
+        try {
+            window[fnName](...args);
+        } catch (err) {
+            console.warn(`[Socket] Error in ${fnName}:`, err);
+        }
+    }
+}
+
+// ============================================================
 // EVENT: CONNECT
 // ============================================================
 socket.on('connect', () => {
     console.log('✅ [Socket] Connected');
-    updateConnectionUI();
+    safeCall('updateConnectionUI');
 });
 
 // ============================================================
@@ -17,13 +30,19 @@ socket.on('connect', () => {
 // ============================================================
 socket.on('sensorData', (data) => {
     console.log('[Socket] 📊 Sensor data received:', data);
+
+    if (!data || typeof data !== 'object') return;
+
+    if (!AppState.sensor) AppState.sensor = {};
     Object.assign(AppState.sensor, data);
     AppState.lastUpdate = Date.now();
-    
-    updateSensorUI(data);
-    updateChart(data);
-    updateLastSeen();
-    updateSettingsUI();
+
+    safeCall('updateSensorUI', data);
+    safeCall('updateChart', data);
+    safeCall('updateLastSeen');
+
+    // Catatan: settings tidak bergantung pada sensor,
+    // jadi updateSettingsUI() tidak dipanggil di sini.
 });
 
 // ============================================================
@@ -31,43 +50,41 @@ socket.on('sensorData', (data) => {
 // ============================================================
 socket.on('actuatorData', (data) => {
     console.log('[Socket] ⚙️ Actuator data received:', data);
-    
-    // Validasi data
+
     if (!data || typeof data !== 'object') {
         console.warn('[Socket] Invalid actuator data:', data);
         return;
     }
-    
-    // Update state
+
+    if (!AppState.actuator) AppState.actuator = {};
     Object.assign(AppState.actuator, data);
-    
-    // ===== UPDATE UI DI SEMUA HALAMAN =====
-    // 1. Dashboard (card status)
-    if (typeof updateActuatorUI === 'function') {
-        updateActuatorUI(data);
-    }
-    
-    // 2. Control page (toggle, status, persen)
-    if (typeof updateControlUI === 'function') {
-        updateControlUI(data);
-    }
-    
-    // 3. Settings (jika perlu)
-    if (typeof updateSettingsUI === 'function') {
-        updateSettingsUI();
-    }
+
+    // Update UI di semua halaman
+    safeCall('updateActuatorUI', data);
+    safeCall('updateControlUI', data);
+    safeCall('updateSettingsUI');
 });
 
 // ============================================================
 // EVENT: SYSTEM STATUS
+// Termasuk setpoint runtime: temp_min, temp_max,
+// soil_on, soil_off -> dipakai updateSettingsUI() untuk
+// mengisi form setpoint di halaman Settings, dan
+// refreshSensorStatuses() untuk re-evaluasi badge status
+// di Dashboard agar langsung mengikuti setpoint baru.
 // ============================================================
 socket.on('systemStatus', (data) => {
     console.log('[Socket] 🖥️ System status received:', data);
+
+    if (!data || typeof data !== 'object') return;
+
+    if (!AppState.system) AppState.system = {};
     Object.assign(AppState.system, data);
-    
-    updateSystemUI(data);
-    updateControlModeUI(data);
-    updateSettingsUI();
+
+    safeCall('updateSystemUI', data);
+    safeCall('updateControlModeUI', data);
+    safeCall('updateSettingsUI');       // populate form setpoint
+    safeCall('refreshSensorStatuses');  // re-evaluasi badge status
 });
 
 // ============================================================
@@ -75,8 +92,10 @@ socket.on('systemStatus', (data) => {
 // ============================================================
 socket.on('mqttStatus', (data) => {
     console.log('[Socket] 🔌 MQTT status:', data);
-    AppState.mqttConnected = data.connected;
-    updateConnectionUI();
+    if (!data) return;
+
+    AppState.mqttConnected = !!data.connected;
+    safeCall('updateConnectionUI');
 });
 
 // ============================================================
@@ -84,9 +103,9 @@ socket.on('mqttStatus', (data) => {
 // ============================================================
 socket.on('alert', (data) => {
     console.log('[Socket] 🔔 Alert received:', data);
-    if (typeof addAlert === 'function') {
-        addAlert(data.level, data.message);
-    }
+    if (!data) return;
+
+    safeCall('addAlert', data.level || 'INFO', data.message || '');
 });
 
 // ============================================================
@@ -95,9 +114,7 @@ socket.on('alert', (data) => {
 socket.on('alerts', (alerts) => {
     console.log('[Socket] 📋 Alerts history:', alerts?.length || 0);
     AppState.alerts = alerts || [];
-    if (typeof renderAlerts === 'function') {
-        renderAlerts();
-    }
+    safeCall('renderAlerts');
 });
 
 // ============================================================
@@ -106,6 +123,7 @@ socket.on('alerts', (alerts) => {
 socket.on('clients', (count) => {
     console.log('[Socket] 👥 Clients connected:', count);
     AppState.clients = count || 0;
+
     if (DOM.sidebarClientCount) {
         DOM.sidebarClientCount.textContent = `${count || 0} clients`;
     }
@@ -120,7 +138,7 @@ socket.on('clients', (count) => {
 socket.on('disconnect', () => {
     console.warn('⚠️ [Socket] Disconnected');
     AppState.esp32Online = false;
-    updateConnectionUI();
+    safeCall('updateConnectionUI');
 });
 
 // ============================================================
@@ -132,17 +150,15 @@ setInterval(() => {
     const now = Date.now();
     const last = AppState.lastUpdate || 0;
     AppState.esp32Online = (now - last) < 30000;
-    updateConnectionUI();
+    safeCall('updateConnectionUI');
 }, 10000);
 
 // --- Last Seen Update (setiap 5 detik) ---
 setInterval(() => {
-    if (typeof updateLastSeen === 'function') {
-        updateLastSeen();
-    }
+    safeCall('updateLastSeen');
 }, 5000);
 
 // ============================================================
-// EXPOSE FUNCTIONS (jika diperlukan)
+// EXPOSE
 // ============================================================
 console.log('✅ [Socket] Socket.IO client ready');

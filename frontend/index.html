@@ -88,8 +88,8 @@
                 </button>
 
                 <button id="darkModeToggle" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-                    <i class="fas fa-moon dark:hidden text-yellow-400 text-lg"></i>  <!-- Kuning di mode terang -->
-                    <i class="fas fa-sun hidden dark:inline text-yellow-400 text-lg"></i> <!-- Kuning di mode gelap -->
+                    <i class="fas fa-moon dark:hidden text-yellow-400 text-lg"></i>
+                    <i class="fas fa-sun hidden dark:inline text-yellow-400 text-lg"></i>
                 </button>
             </div>
         </div>
@@ -99,7 +99,7 @@
     <div class="p-4 sm:p-6 max-w-7xl mx-auto">
 
         <!-- ========================================================== -->
-        <!-- PAGE: DASHBOARD                                             -->
+        <!-- PAGE: DASHBOARD                                            -->
         <!-- ========================================================== -->
         <section id="page-dashboard" class="page-content">
 
@@ -171,7 +171,7 @@
         </section>
 
         <!-- ========================================================== -->
-        <!-- PAGE: MONITORING                                            -->
+        <!-- PAGE: MONITORING                                           -->
         <!-- ========================================================== -->
         <section id="page-monitoring" class="page-content hidden">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -183,7 +183,7 @@
         </section>
 
         <!-- ========================================================== -->
-        <!-- PAGE: CONTROL                                               -->
+        <!-- PAGE: CONTROL                                              -->
         <!-- ========================================================== -->
         <section id="page-control" class="page-content hidden">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -219,7 +219,7 @@
                     <div class="text-xs text-slate-400 mt-2">Output: <span id="ctrlMistPercent">0%</span></div>
                 </div>
 
-                <!-- Water Pump (icon di samping kiri judul, bukan di status) -->
+                <!-- Water Pump -->
                 <div class="card">
                     <h3 class="font-semibold mb-4 text-sm">
                         <i class="fas fa-pump text-emerald-500 mr-2"></i>
@@ -247,7 +247,7 @@
         </section>
 
         <!-- ========================================================== -->
-        <!-- PAGE: HISTORY                                               -->
+        <!-- PAGE: HISTORY (13 KOLOM)                                   -->
         <!-- ========================================================== -->
         <section id="page-history" class="page-content hidden">
             <div class="card mb-4">
@@ -264,11 +264,12 @@
                     <button id="historyExportBtn" class="px-5 py-1.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition"><i class="fas fa-file-pdf mr-1"></i>Export PDF</button>
                 </div>
             </div>
+
             <div class="card overflow-x-auto">
-                <table class="w-full text-sm">
+                <table class="w-full text-sm min-w-[1100px]">
                     <thead class="bg-slate-50 dark:bg-slate-700/50">
                         <tr>
-                            <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Time</th>
+                            <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Time</th>
                             <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Temp</th>
                             <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Hum</th>
                             <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Lux</th>
@@ -276,18 +277,22 @@
                             <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Fan</th>
                             <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">LED</th>
                             <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Mist</th>
+                            <th class="p-2 text-center font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Mist Cnt</th>
+                            <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Mist ON</th>
                             <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Pump</th>
+                            <th class="p-2 text-center font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Pump Cnt</th>
+                            <th class="p-2 text-left font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Pump ON</th>
                         </tr>
                     </thead>
                     <tbody id="historyTableBody">
-                        <tr><td colspan="9" class="text-center text-slate-400 py-4">No data loaded</td></tr>
+                        <tr><td colspan="13" class="text-center text-slate-400 py-4">No data loaded</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
         <!-- ========================================================== -->
-        <!-- PAGE: ALERTS                                                -->
+        <!-- PAGE: ALERTS                                               -->
         <!-- ========================================================== -->
         <section id="page-alerts" class="page-content hidden">
             <div class="card">
@@ -300,11 +305,15 @@
         </section>
 
         <!-- ========================================================== -->
-        <!-- PAGE: SETTINGS                                              -->
+        <!-- PAGE: SETTINGS                                             -->
         <!-- ========================================================== -->
         <section id="page-settings" class="page-content hidden">
-            <div class="card">
-                <h3 class="font-semibold mb-4 text-sm"><i class="fas fa-cog text-slate-500 mr-2"></i>System Configuration</h3>
+
+            <!-- System Info -->
+            <div class="card mb-4">
+                <h3 class="font-semibold mb-4 text-sm">
+                    <i class="fas fa-cog text-slate-500 mr-2"></i>System Configuration
+                </h3>
                 <div class="space-y-2 text-sm divide-y divide-slate-100 dark:divide-slate-700">
                     <div class="flex justify-between py-2.5"><span class="text-slate-500">Mode</span><span class="font-medium" id="setMode">AUTO</span></div>
                     <div class="flex justify-between py-2.5"><span class="text-slate-500">MQTT Broker</span><span class="font-medium" id="setBroker">-</span></div>
@@ -312,8 +321,72 @@
                     <div class="flex justify-between py-2.5"><span class="text-slate-500">Last Update</span><span class="font-medium" id="setLastUpdate">-</span></div>
                     <div class="flex justify-between py-2.5"><span class="text-slate-500">Connected Clients</span><span class="font-medium" id="setClients">0</span></div>
                 </div>
+            </div>
+
+            <!-- Setpoint Configuration -->
+            <div class="card">
+                <h3 class="font-semibold mb-4 text-sm">
+                    <i class="fas fa-sliders-h text-emerald-500 mr-2"></i>Setpoint Lingkungan
+                </h3>
+
+                <form id="setpointForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                            Suhu Minimum (°C)
+                        </label>
+                        <input type="number" step="0.1" id="setTempMin"
+                            class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1.5"
+                            placeholder="15.0" />
+                        <p class="text-[10px] text-slate-400 mt-1">Batas bawah normalisasi fuzzy suhu</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                            Suhu Maksimum (°C)
+                        </label>
+                        <input type="number" step="0.1" id="setTempMax"
+                            class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1.5"
+                            placeholder="35.0" />
+                        <p class="text-[10px] text-slate-400 mt-1">Batas atas normalisasi fuzzy suhu</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                            Soil ON Threshold (%)
+                        </label>
+                        <input type="number" step="0.5" id="setSoilOn"
+                            class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1.5"
+                            placeholder="55.0" />
+                        <p class="text-[10px] text-slate-400 mt-1">Pompa ON jika kelembapan tanah &lt; nilai ini</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                            Soil OFF Threshold (%)
+                        </label>
+                        <input type="number" step="0.5" id="setSoilOff"
+                            class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1.5"
+                            placeholder="65.0" />
+                        <p class="text-[10px] text-slate-400 mt-1">Pompa OFF jika kelembapan tanah &gt; nilai ini</p>
+                    </div>
+
+                    <div class="sm:col-span-2 flex flex-wrap items-center gap-3 mt-2">
+                        <button type="submit"
+                                class="px-5 py-2 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 transition shadow-md">
+                            <i class="fas fa-save mr-1"></i>Simpan Setpoint
+                        </button>
+                        <button type="button" id="setpointResetBtn"
+                                class="px-5 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-medium hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                            <i class="fas fa-undo mr-1"></i>Reset ke Default
+                        </button>
+                        <span id="setpointMsg" class="text-xs self-center"></span>
+                    </div>
+                </form>
+
                 <div class="mt-4 text-xs text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-lg px-4 py-3">
-                    ℹ️ Setpoint tidak tersedia via MQTT (hanya di config.h firmware)
+                    ℹ️ Setpoint dikirim ke ESP32 via MQTT topik
+                    <code class="text-emerald-600 dark:text-emerald-400">greenhouse/control/setpoint</code>
+                    dalam format JSON. Perubahan berlaku langsung tanpa reboot.
                 </div>
             </div>
         </section>
