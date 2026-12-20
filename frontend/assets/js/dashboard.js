@@ -17,7 +17,7 @@ const FALLBACK_SETPOINT = {
 // Threshold fixed untuk Hum dan Lux (tidak punya setpoint runtime)
 const FIXED_THRESHOLDS = {
     hum: { optMin: 60,   optMax: 80,   hardMin: 30, hardMax: 95   },
-    lux: { optMin: 2000, optMax: 5000, hardMin: 500, hardMax: 8000 },
+    lux: { optMin: 1500, optMax: 5000, hardMin: 500, hardMax: 8000 },
 };
 
 const STATUS_CLASS = {
